@@ -1,7 +1,7 @@
 import { createContext } from "react";
 
 const ipContext = createContext({
-  ipAddress: "10.99.134.130",
+  ipAddress: "192.168.29.176",
 });
 
 export default ipContext;

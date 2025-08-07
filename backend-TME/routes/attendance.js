@@ -1,4 +1,4 @@
-const Students = require("../models/attendaceSchema");
+const Students = require("../models/studentSchema");
 const express = require("express");
 const router = express.Router();
 const Attendance = require("../models/attendaceSchema");
@@ -6,7 +6,7 @@ const messageFunction = require("../utils/twilioMessageConfig");
 
 router.get("/allStudents", async (req, res) => {
   let data = await Attendance.find({});
-  console.log(data);
+  // console.log(data);
   res.json(data);
 });
 
@@ -23,13 +23,19 @@ router.post("/updateAttendace", async (req, res) => {
       attendanceArray.length == 0 ||
       attendanceArray[attendanceArray.length - 1]?.Date != now
     ) {
-      console.log(
-        "attendance last",
-        attendanceArray[attendanceArray.length - 1]
-      );
-      console.log("attendace now", now);
-
       attendanceArray.push({ Date: now, status: false });
+
+      let student = await Students.findOne({ code: element.code });
+
+      let studentMessageInfo = {
+        phoneNo: student.fatherNo,
+        contentOfMsg:
+          "Dear Parent\n" +
+          `Your ward ${student.name} is not present today. \n\n Regards\n THE MARK EDUCATION `,
+      };
+
+      messageFunction(studentMessageInfo);
+      // console.log("log" + student);
 
       let result = await Attendance.findOneAndUpdate(
         { code: element.code },
@@ -38,7 +44,7 @@ router.post("/updateAttendace", async (req, res) => {
       );
     }
 
-    // console.log(result);
+    // console.log(result);log
   });
 
   presentStudents.forEach(async (element) => {
@@ -52,6 +58,16 @@ router.post("/updateAttendace", async (req, res) => {
     ) {
       attendanceArray.push({ Date: now, status: true });
       // console.log(attendanceArray);
+      let student = await Students.findOne({ code: element.code });
+
+      let studentMessageInfo = {
+        phoneNo: student.fatherNo,
+        contentOfMsg:
+          "Dear Parent\n" +
+          `Your ward ${student.name} is present today. \n\n Regards\n THE MARK EDUCATION `,
+      };
+
+      messageFunction(studentMessageInfo);
 
       let result = await Attendance.findOneAndUpdate(
         { code: element.code },

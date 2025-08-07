@@ -2,7 +2,7 @@ import { useEffect, useState, useContext } from "react";
 import ipContext from "./ipAddressContext";
 const singleStudentsData = (code) => {
   const { ipAddress } = useContext(ipContext);
-  let [students, setStudents] = useState([]);
+  let [student, setStudents] = useState([]);
 
   useEffect(() => {
     fetchData();
@@ -32,8 +32,8 @@ const singleStudentsData = (code) => {
 
     setStudents(arr);
   };
-  //   console.log(students);
-  return students;
+  console.log(student);
+  return student;
 };
 
 export default singleStudentsData;

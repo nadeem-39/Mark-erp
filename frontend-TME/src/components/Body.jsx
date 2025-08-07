@@ -12,6 +12,7 @@ import AllStudentsView from "./AllStudentsView";
 import TakingAttendace from "./takingAttendace";
 import IndividualStudent from "./IndividualStudent";
 import AddResultSubAndClassWise from "./AddResultSubAndClassWise";
+import EditStudentForm from "./EditStudentForm";
 
 const Body = () => {
   return (
@@ -41,6 +42,10 @@ const Body = () => {
             element={<AddResultSubAndClassWise />}
           />
           <Route path="/Student/:studentCode" element={<IndividualStudent />} />
+          <Route
+            path="/EditStudentForm/:studentCode"
+            element={<EditStudentForm />}
+          ></Route>
         </Routes>
       </div>
     </div>

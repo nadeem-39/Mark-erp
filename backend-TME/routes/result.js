@@ -29,7 +29,7 @@ router.post("/updateResultAdd/:code", async (req, res) => {
   let LastResultInfo = req.body.resultArr[req.body.resultArr.length - 1];
 
   let studentData = await Students.findOne({ code: code });
-  let parentNo = "+91" + studentData?.fatherNo;
+  let parentNo = studentData?.fatherNo;
   let name = studentData?.name;
   let ObtainedMarks = LastResultInfo?.marksObtained;
   let totalMarks = LastResultInfo?.marksTotal;
@@ -37,7 +37,9 @@ router.post("/updateResultAdd/:code", async (req, res) => {
 
   let studentMessageInfo = {
     phoneNo: parentNo,
-    contentOfMsg: `Your ward ${name} got marks ${ObtainedMarks}/${totalMarks} in topic ${topic} \n\nWarm Regards \n THE MARK EDUCATION`,
+    contentOfMsg:
+      "Dear Parent\n" +
+      `Your ward ${name} got marks ${ObtainedMarks}/${totalMarks} in topic ${topic} \n\nWarm Regards \n THE MARK EDUCATION`,
   };
 
   messageFunction(studentMessageInfo);

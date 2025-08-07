@@ -5,10 +5,12 @@ const studentRoute = require("./routes/students");
 const attendanceRoute = require("./routes/attendance");
 const resultRoute = require("./routes/result");
 const feeRoute = require("./routes/fees");
+const messageRoute = require("./routes/message");
 const methodOverride = require("method-override");
 const path = require("path");
 const ejsMate = require("ejs-mate");
 const cors = require("cors");
+const { required } = require("joi");
 
 // app.set("view engine", "ejs");
 // app.set("views", path.join(__dirname, "view"));
@@ -29,6 +31,7 @@ app.use("/student", studentRoute);
 app.use("/attendance", attendanceRoute);
 app.use("/fee", feeRoute);
 app.use("/result", resultRoute);
+app.use("/message", messageRoute);
 
 app.listen("8000", "0.0.0.0", () => {
   console.log("port 8000 is running");
